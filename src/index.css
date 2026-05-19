@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+@theme {
+  /* Editorial cream + ink, with one decisive accent */
+  --color-canvas: #f5f5f7;
+  --color-paper: #ffffff;
+  --color-ink: #0c0c0d;
+  --color-ink-soft: #2c2c2e;
+  --color-muted: #6e6e73;
+  --color-muted-soft: #8e8e93;
+  --color-line: #d8d8dc;
+  --color-line-soft: #ebebef;
+
+  /* Trimble blue stays the brand anchor */
+  --color-accent: #0063a3;
+  --color-accent-strong: #00457a;
+  --color-accent-soft: #4d9bd1;
+
+  /* Sparingly: warm "ink" highlight for moments */
+  --color-warm: #ff6a3d;
+
+  /* Editorial highlighter — yellow band used in hero */
+  --color-highlight: #fff05a;
+  --color-highlight-soft: #fff8b3;
+
+  /* Surface for dark pull moments */
+  --color-ink-deep: #0a0a0c;
+
+  --font-sans: "Inter", "Helvetica Neue", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  :root {
+    --nav-h: 4.25rem;
+    --scroll-mt: calc(var(--nav-h) + 0.5rem);
+    --easing: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--color-canvas);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  section[id]:not(#top) {
+    scroll-margin-top: var(--scroll-mt);
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-canvas);
+  }
+
+  /* Hide native cursor on fine pointer devices when custom cursor is on */
+  @media (pointer: fine) {
+    body[data-cursor="on"] {
+      cursor: none;
+    }
+    body[data-cursor="on"] a,
+    body[data-cursor="on"] button,
+    body[data-cursor="on"] [data-hover] {
+      cursor: none;
+    }
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-mono { font-family: var(--font-mono); }
+
+  /* Editorial display type */
+  .h-display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+  }
+
+  .h-display-tight {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .label {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .label-dark {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(245, 245, 247, 0.6);
+  }
+
+  /* Reveal mask: wrap each line in this and its child gets translated up */
+  .reveal-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+  }
+
+  /* Cream paper card */
+  .paper {
+    background: var(--color-paper);
+    border: 1px solid color-mix(in oklch, var(--color-ink) 7%, transparent);
+    border-radius: 1.5rem;
+  }
+
+  .paper-soft {
+    background: var(--color-paper);
+    border: 1px solid var(--color-line-soft);
+    border-radius: 1.25rem;
+  }
+
+  /* Big numeric */
+  .numeric {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+  }
+
+  /* Hairline divider */
+  .hairline {
+    height: 1px;
+    background: color-mix(in oklch, var(--color-ink) 10%, transparent);
+  }
+
+  /* Subtle ink underline animation */
+  .ink-link {
+    position: relative;
+    display: inline-block;
+  }
+  .ink-link::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -2px;
+    height: 1px;
+    background: currentColor;
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.5s var(--easing);
+  }
+  .ink-link:hover::after { transform: scaleX(1); }
+
+  /* No scrollbar */
+  .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  /* Soft top fade for sections beneath sticky labels */
+  .fade-top {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 6%);
+    mask-image: linear-gradient(to bottom, transparent 0, black 6%);
+  }
+
+  /* Background dot grid (very subtle) */
+  .dot-grid {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      color-mix(in oklch, var(--color-ink) 12%, transparent) 1px,
+      transparent 0
+    );
+    background-size: 28px 28px;
+  }
+
+  /* Ticker / marquee — used via Framer Motion, this is just gap helpers */
+  .ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 3rem;
+    padding-right: 3rem;
+  }
+
+  /* Word reveal helper (CSS-only fallback when reduced motion) */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-mask > * { transform: none !important; opacity: 1 !important; }
+  }
+
+  /* Image / video frame styling */
+  .frame {
+    border-radius: 1.25rem;
+    overflow: hidden;
+    background: color-mix(in oklch, var(--color-ink) 90%, transparent);
+    box-shadow:
+      0 1px 0 color-mix(in oklch, var(--color-ink) 10%, transparent),
+      0 30px 60px -28px color-mix(in oklch, var(--color-ink) 30%, transparent);
+  }
+
+  /* Magnetic CTA pill */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.95rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 500;
+    transition: background 220ms var(--easing), color 220ms var(--easing), border-color 220ms var(--easing);
+  }
+  .pill-ink {
+    background: var(--color-ink);
+    color: var(--color-canvas);
+  }
+  .pill-ink:hover { background: var(--color-ink-soft); }
+  .pill-ghost {
+    border: 1px solid color-mix(in oklch, var(--color-ink) 14%, transparent);
+    color: var(--color-ink);
+  }
+  .pill-ghost:hover {
+    border-color: var(--color-ink);
+    background: color-mix(in oklch, var(--color-ink) 4%, transparent);
+  }
+}
